@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferretería Idioteca — Villa Ortúzar</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #1b1f24;
+      --muted: #5c6570;
+      --accent: #1f2933;
+      --accent-2: #d9532f;
+      --warm: #f59e0b;
+      --ok: #1f6f43;
+      --warn: #b42318;
+      --mp: #009ee3;
+      --mp-dark: #0077b3;
+      --line: #dde2e8;
+      --chip: #eef1f5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      background-image: radial-gradient(rgba(31, 41, 51, 0.06) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #141a21 0%, var(--accent) 62%, #2d3744 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      border-bottom: 4px solid var(--accent-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 83, 47, 0.22) 0%, transparent 70%);
+      right: -60px;
+      top: -70px;
+      pointer-events: none;
+    }
+
+    .topbar {
+      max-width: 1000px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      font-size: 12px;
+      background: rgba(255,255,255,0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .btn-admin {
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-admin:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+
+    .hero {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero > div:last-child {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      background: #fff7f4;
+      color: var(--accent-2);
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      border: 2px solid rgba(217, 83, 47, 0.5);
+      transition: transform 0.25s ease;
+    }
+
+    .hero:hover .brand-logo {
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    .hero h1 {
+      font-size: clamp(20px, 5.5vw, 27px);
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero p {
+      color: #dce2e8;
+      font-size: 13.5px;
+      overflow-wrap: anywhere;
+    }
+
+    .promo-wrap {
+      max-width: 1000px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .promo-strip {
+      background: #fff6f2;
+      border: 1px solid #f4c7b8;
+      color: #6e2412;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      margin: 18px auto 36px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 345px);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .container > div,
+    .container > aside {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(217, 83, 47, 0.14);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .cat-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .item-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(217, 83, 47, 0.07), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .item-card:not(.paused):hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 83, 47, 0.45);
+      box-shadow: 0 14px 24px -12px rgba(27, 31, 36, 0.22);
+    }
+
+    .item-card:not(.paused):hover::before {
+      opacity: 1;
+    }
+
+    .item-card.paused {
+      opacity: 0.58;
+      background: #eef0f3;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .item-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-art {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--chip);
+      color: var(--accent-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.24s ease, background-color 0.24s ease, color 0.24s ease;
+    }
+
+    .item-card:not(.paused):hover .item-art {
+      transform: scale(1.1) rotate(-5deg);
+      background: #ffece6;
+      color: var(--accent-2);
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .item-price {
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--chip);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .item-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 7px;
+      background: #fee4e2;
+      color: var(--warn);
+    }
+
+    .add-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .add-btn:not(:disabled):hover {
+      background: var(--accent-2);
+    }
+
+    .add-btn:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    .add-btn:disabled {
+      background: #aeb6c0;
+      cursor: not-allowed;
+    }
+
+    .cart-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      position: sticky;
+      top: 14px;
+      box-shadow: 0 8px 20px -14px rgba(0,0,0,0.18);
+      max-width: 100%;
+    }
+
+    @media (max-width: 860px) {
+      .cart-box {
+        position: static;
+      }
+    }
+
+    .cart-box h2 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px 0;
+    }
+
+    .cart-item {
+      border-bottom: 1px dashed var(--line);
+      padding: 9px 0;
+      font-size: 13px;
+    }
+
+    .cart-item-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .cart-item-head span:first-child {
+      overflow-wrap: anywhere;
+    }
+
+    .cart-item-head span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cart-item-extra {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 2px 0 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--chip);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      min-width: 0;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      max-width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .totals {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .total-final {
+      font-size: 16.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mp-btn {
+      width: 100%;
+      background: var(--mp);
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .mp-btn:hover {
+      background: var(--mp-dark);
+      transform: translateY(-1px);
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: var(--ok);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: filter 0.16s ease, transform 0.14s ease;
+    }
+
+    .wa-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn {
+      width: 100%;
+      background: var(--chip);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .modal h3 { margin-bottom: 6px; font-size: 16.5px; }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .opt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--chip);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .opt-row span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .opt-row strong {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sec {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .mp-header {
+      background: var(--mp);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .mp-sim-tag {
+      font-size: 11px;
+      background: rgba(255,255,255,0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mp-summary {
+      background: var(--chip);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .receipt-box {
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    /* Admin panel */
+    .admin-panel {
+      max-width: 1000px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: none;
+    }
+
+    .admin-panel.open { display: block; }
+
+    .admin-card {
+      background: #fff;
+      border: 2px solid var(--accent-2);
+      border-radius: 16px;
+      padding: 15px;
+      max-width: 100%;
+    }
+
+    .bulk-box {
+      background: #fff6f2;
+      border: 1px solid #f4c7b8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      font-size: 12.5px;
+    }
+
+    .bulk-box select, .bulk-box input {
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12.5px;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row > div:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-row > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row input[type="number"] {
+      width: 96px;
+      max-width: 100%;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    /* Footer */
+    footer {
+      background: #141a21;
+      color: #e6ebf0;
+      padding: 28px 16px 20px;
+      border-top: 4px solid var(--accent-2);
+      max-width: 100%;
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .footer-col {
+      min-width: 0;
+    }
+
+    .footer-col h3 {
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--warm);
+      margin-bottom: 10px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      list-style: none;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-col a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255,255,255,0.35);
+      overflow-wrap: anywhere;
+    }
+
+    .footer-col a:hover {
+      color: var(--warm);
+      border-bottom-color: var(--warm);
+    }
+
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .social-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      color: #fff !important;
+      border: 1px solid rgba(255,255,255,0.16) !important;
+      max-width: 100%;
+    }
+
+    .social-pill:hover {
+      background: var(--accent-2);
+    }
+
+    .footer-bottom {
+      max-width: 1000px;
+      margin: 20px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <span class="badge">Villa Ortúzar · Pago directo o pedido por WhatsApp</span>
+      <button class="btn-admin" id="toggleAdminBtn">Modo Mostrador (Precios / % / Stock)</button>
+    </div>
+    <div class="hero">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Ferretería Idioteca</h1>
+        <p>Pinturería, bulonería, herramientas, adhesivos y obra · Retiro o envío en el barrio</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="promo-wrap">
+    <div class="promo-strip">
+      <span><strong>10% OFF</strong> perfil Gremio / Consorcio · Envío en Villa Ortúzar: <strong>$2.200</strong> (gratis desde $45.000)</span>
+      <span id="mpBannerTxt" style="font-weight:700;">WhatsApp precio base · Mercado Pago +8%</span>
+    </div>
+  </div>
+
+  <!-- Modo Mostrador para optimización -->
+  <section class="admin-panel" id="adminPanel">
+    <div class="admin-card">
+      <h3>Modo Mostrador — Lista de precios, ajuste %, Mercado Pago y stock</h3>
+      <p style="font-size:12.5px; color:var(--muted);">
+        Probá aplicar un porcentaje a todo un rubro, ajustar el recargo de Mercado Pago, cambiar un precio o pausar sin stock.
+      </p>
+
+      <div class="bulk-box">
+        <label>Rubro:
+          <select id="bulkCat">
+            <option value="Todos">Todos los rubros</option>
+            <option value="Pinturería">Pinturería</option>
+            <option value="Herramientas y corte">Herramientas y corte</option>
+            <option value="Fijaciones y bulonería">Fijaciones y bulonería</option>
+            <option value="Adhesivos, cintas y riego">Adhesivos, cintas y riego</option>
+          </select>
+        </label>
+        <label>Ajuste %:
+          <input type="number" id="bulkPct" value="5" step="1" style="width:70px;" />
+        </label>
+        <button class="add-btn" id="applyBulkBtn" style="width:auto; padding:6px 12px;">Aplicar %</button>
+        <label>Recargo Mercado Pago %:
+          <input type="number" id="mpSurchargeInput" value="8" min="0" max="100" step="0.5" style="width:74px;" />
+        </label>
+        <span id="bulkFeedback" style="font-weight:700; color:var(--ok);"></span>
+      </div>
+
+      <div id="adminList"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div>
+      <div class="controls">
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar por producto, medida o código (ej. cinta, rodillo, tarugo, disco)..." />
+        <div class="cats" id="catButtons"></div>
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </div>
+
+    <aside class="cart-box">
+      <h2>Presupuesto / Pedido</h2>
+      <div id="cartItems" class="cart-empty">Agregá artículos para armar tu lista.</div>
+
+      <div class="field">
+        <label for="clientProfile">Tipo de cliente</label>
+        <select id="clientProfile">
+          <option value="particular">Cliente particular</option>
+          <option value="gremio">Gremio / Consorcio (10% OFF)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="deliveryType">Entrega</label>
+        <select id="deliveryType">
+          <option value="retiro">Retiro por mostrador ($0)</option>
+          <option value="envio">Envío en Villa Ortúzar ($2.200)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="customerName">Nombre / Obra / Consorcio (opcional)</label>
+        <input id="customerName" type="text" placeholder="Ej. Consorcio Elcano / Juan pintor" />
+      </div>
+
+      <div class="totals" id="totalsBox"></div>
+
+      <div class="btn-row">
+        <button class="mp-btn" id="openMpSimBtn">Pagar ahora con Mercado Pago</button>
+        <button class="wa-btn" id="sendWaBtn">Pedir / consultar por WhatsApp</button>
+        <button class="copy-btn" id="copyQuoteBtn">Copiar presupuesto en texto</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal presentación / extra -->
+  <div class="modal-backdrop" id="optionModal">
+    <div class="modal">
+      <h3 id="modalTitle">Artículo</h3>
+      <p id="modalDesc" style="font-size:12.5px; color:var(--muted);"></p>
+
+      <div class="opt-list" id="modalVariants"></div>
+
+      <div class="field">
+        <label for="modalNote">Aclaración (ej. color, medida, factura A)</label>
+        <input id="modalNote" type="text" placeholder="Opcional..." />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-sec" style="flex:1;" id="cancelModalBtn">Cancelar</button>
+        <button class="add-btn" style="flex:1;" id="confirmModalBtn">Agregar a la lista</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal simulación de pago directo con Mercado Pago -->
+  <div class="modal-backdrop" id="mpModal">
+    <div class="modal">
+      <div class="mp-header">
+        <span>Mercado Pago</span>
+        <span class="mp-sim-tag">Simulación demo</span>
+      </div>
+
+      <div id="mpCheckoutStep">
+        <p style="font-size:12.5px; color:var(--muted);">
+          Cobro directo desde la web sin enviar la lista por WhatsApp (simulación para mostrar el flujo en la demo).
+        </p>
+
+        <div class="mp-summary" id="mpSummaryBox"></div>
+
+        <div class="field">
+          <label for="mpWay">Cómo pagaría en Mercado Pago</label>
+          <select id="mpWay">
+            <option value="Saldo / transferencia MP">Dinero en cuenta / transferencia MP</option>
+            <option value="Tarjeta débito o crédito">Tarjeta de débito o crédito</option>
+            <option value="Cuotas con tarjeta">Cuotas con tarjeta</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mpBuyerEmail">Email o teléfono para comprobante (opcional)</label>
+          <input id="mpBuyerEmail" type="text" placeholder="Ej. cliente@correo.com o 11-5555-0000" />
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-sec" style="flex:1;" id="cancelMpBtn">Volver</button>
+          <button class="mp-btn" style="flex:1.4;" id="confirmMpPayBtn">Confirmar pago simulado</button>
+        </div>
+      </div>
+
+      <div id="mpResultStep" style="display:none;">
+        <div class="receipt-box" id="mpReceiptBox"></div>
+        <div class="modal-actions">
+          <button class="btn-sec" style="flex:1;" id="closeMpResultBtn">Cerrar</button>
+          <button class="wa-btn" style="flex:1.2;" id="sendPaidWaBtn">Avisar por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Datos ficticios del local -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>Ubicación y horarios</h3>
+        <p><strong>Ferretería Idioteca</strong></p>
+        <p>Av. Elcano 4050, Villa Ortúzar, CABA</p>
+        <p>Lun a Vie: 8:00 a 19:00 hs</p>
+        <p>Sábados: 8:30 a 13:30 hs</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Teléfonos y contacto</h3>
+        <ul>
+          <li>Mostrador: <a href="tel:+541145550841">+54 11 4555-0841</a></li>
+          <li>Presupuestos WhatsApp: <a href="https://wa.me/549115550842" target="_blank" rel="noopener">+54 9 11 5550-0842</a></li>
+          <li>Consorcios y gremio: <a href="mailto:presupuestos@ferreteriaidioteca.com.ar">presupuestos@ferreteriaidioteca.com.ar</a></li>
+          <li>Administración: <a href="mailto:info@ferreteriaidioteca.com.ar">info@ferreteriaidioteca.com.ar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Redes y acceso rápido</h3>
+        <p>Consultá stock de obra, promos de pinturería y novedades:</p>
+        <div class="social-pills">
+          <a class="social-pill" href="https://instagram.com/ferreteriaidioteca.ba" target="_blank" rel="noopener">Instagram @ferreteriaidioteca.ba</a>
+          <a class="social-pill" href="https://tiktok.com/@ferreteriaidioteca" target="_blank" rel="noopener">TikTok @ferreteriaidioteca</a>
+          <a class="social-pill" href="https://facebook.com/ferreteriaidiotecaortuzar" target="_blank" rel="noopener">Facebook</a>
+          <a class="social-pill" href="https://maps.google.com/?q=Av.+Elcano+4050,+Buenos+Aires" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Ferretería Idioteca · Villa Ortúzar, Buenos Aires</span>
+      <span>Muestra interactiva de catálogo y presupuestos (datos ficticios)</span>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "549115550842";
+    const DELIVERY_FEE = 2200;
+    const FREE_DELIVERY_FROM = 45000;
+
+    let mpSurchargePct = 8;
+    let lastSimReceiptText = "";
+
+    const CATEGORIES = [
+      "Todo",
+      "Pinturería",
+      "Herramientas y corte",
+      "Fijaciones y bulonería",
+      "Adhesivos, cintas y riego"
+    ];
+
+    const ART_ICONS = {
+      roller: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="6" rx="2"/><path d="M17 7h2v6h-7v4"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+      disc: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>`,
+      screw: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 4h-4L9 4Z"/><path d="M10 8v10l2 2 2-2V8"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="14" x2="15" y2="14"/></svg>`,
+      tape: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>`
+    };
+
+    let items = [
+      {
+        id: 1,
+        code: "RS22 / RA22",
+        name: "Rodillo simil lana / antigota 22 cm",
+        cat: "Pinturería",
+        art: "roller",
+        desc: "Para látex interior y exterior, terminación pareja.",
+        available: true,
+        variants: [
+          { label: "Unidad 22 cm", price: 8900 },
+          { label: "Combo rodillo + bandeja PVC", price: 14800 }
+        ]
+      },
+      {
+        id: 2,
+        code: "EP3S–EP24SJ",
+        name: "Espátula pintor / enduir mango plástico",
+        cat: "Pinturería",
+        art: "roller",
+        desc: "Ideal para rasqueteo, masilla y enduido de muros.",
+        available: true,
+        variants: [
+          { label: "Medida chica (4\"–6\")", price: 4200 },
+          { label: "Ancha para enduir (12\"–16\")", price: 7800 }
+        ]
+      },
+      {
+        id: 3,
+        code: "LM / LA",
+        name: "Pliego de lija (madera o al agua)",
+        cat: "Pinturería",
+        art: "roller",
+        desc: "Distintos granos para preparación y terminación.",
+        available: true,
+        variants: [
+          { label: "1 pliego (grano a elección)", price: 1400 },
+          { label: "Pack x 10 pliegos surtidos", price: 12500 }
+        ]
+      },
+      {
+        id: 4,
+        code: "DS11416T / 06826",
+        name: "Disco corte metal / diamantado 115 mm",
+        cat: "Herramientas y corte",
+        art: "disc",
+        desc: "Para amoladora: corte rápido en hierro o mampostería.",
+        available: true,
+        variants: [
+          { label: "Disco corte metal 115x1,6 mm", price: 3600 },
+          { label: "Disco diamantado turbo 115 mm", price: 13900 }
+        ]
+      },
+      {
+        id: 5,
+        code: "MAR / MW",
+        name: "Mecha acero rápido / widia",
+        cat: "Herramientas y corte",
+        art: "disc",
+        desc: "Perforación precisa en metal, madera, ladrillo u hormigón.",
+        available: true,
+        variants: [
+          { label: "Unidad suelta (4 a 10 mm)", price: 2900 },
+          { label: "Set x 6 mechas variadas", price: 15400 }
+        ]
+      },
+      {
+        id: 6,
+        code: "CINT5 / 70316",
+        name: "Cinta métrica 5 m / Pinza universal",
+        cat: "Herramientas y corte",
+        art: "disc",
+        desc: "Básicos de taller, obra y mantenimiento diario.",
+        available: true,
+        variants: [
+          { label: "Cinta métrica 5 mts", price: 7900 },
+          { label: "Pinza universal 7\" / 8\"", price: 13200 }
+        ]
+      },
+      {
+        id: 7,
+        code: "TA6–TA10",
+        name: "Tarugos bolsa x100 (N° 6, 8 o 10)",
+        cat: "Fijaciones y bulonería",
+        art: "screw",
+        desc: "Anclaje firme para pared, estantes y soportes.",
+        available: true,
+        variants: [
+          { label: "Bolsa x100 (N° 6 / 8 / 10)", price: 4600 },
+          { label: "Tarugo Durlock / hueco x25", price: 5900 }
+        ]
+      },
+      {
+        id: 8,
+        code: "DR6X1 / FIX4X40",
+        name: "Tornillos Drywall / Fix / Tanque",
+        cat: "Fijaciones y bulonería",
+        art: "screw",
+        desc: "Roscado limpio para placas de yeso, madera o chapa.",
+        available: true,
+        variants: [
+          { label: "Caja x100 tornillos", price: 5400 },
+          { label: "Caja x500 gremio", price: 22500 }
+        ]
+      },
+      {
+        id: 9,
+        code: "BE14X1 / MBU-TE",
+        name: "Bulón hexagonal + tuerca / arandela",
+        cat: "Fijaciones y bulonería",
+        art: "screw",
+        desc: "Bulonería zincada y galvanizada para estructuras.",
+        available: true,
+        variants: [
+          { label: "Pack x10 bulones + tuercas", price: 4800 },
+          { label: "Caja x100 bulones", price: 34000 }
+        ]
+      },
+      {
+        id: 10,
+        code: "CE24D / REG12",
+        name: "Cinta enmascarar / Sellador silicona",
+        cat: "Adhesivos, cintas y riego",
+        art: "tape",
+        desc: "Terminación prolija en bordes, juntas y zócalos.",
+        available: true,
+        variants: [
+          { label: "Cinta enmascarar 24x50 mm", price: 3100 },
+          { label: "Sellador silicona / juntas 280 cc", price: 7600 }
+        ]
+      },
+      {
+        id: 11,
+        code: "POXI1 / POXI15",
+        name: "Adhesivo epoxi / Poxilina / WD-40",
+        cat: "Adhesivos, cintas y riego",
+        art: "tape",
+        desc: "Reparaciones rápidas en caños, metales y piezas.",
+        available: true,
+        variants: [
+          { label: "Poxipol / Poxilina / La Gotita", price: 6400 },
+          { label: "Lubricante multiuso aerosol", price: 8900 }
+        ]
+      },
+      {
+        id: 12,
+        code: "M1215F / PN48200C",
+        name: "Manguera riego / Precintos x100",
+        cat: "Adhesivos, cintas y riego",
+        art: "tape",
+        desc: "Riego de patio/jardín y sujeción con precintos.",
+        available: true,
+        variants: [
+          { label: "Bolsa x100 precintos", price: 3900 },
+          { label: "Manguera riego 1/2\" x 15 mts", price: 24500 }
+        ]
+      }
+    ];
+
+    let activeCat = "Todo";
+    let searchTerm = "";
+    let cart = [];
+    let pendingItem = null;
+
+    const fmt = (n) => "$" + Math.round(Number(n || 0)).toLocaleString("es-AR");
+    const round100 = (n) => Math.round(Number(n || 0) / 100) * 100;
+
+    function refreshMpBanner() {
+      const pctLabel = mpSurchargePct % 1 === 0 ? mpSurchargePct : mpSurchargePct.toFixed(1);
+      document.getElementById("mpBannerTxt").textContent =
+        `WhatsApp precio base · Mercado Pago +${pctLabel}%`;
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById("catButtons");
+      wrap.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCat = cat;
+          renderCategories();
+          renderCatalog();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const filtered = items.filter((it) => {
+        const matchCat = activeCat === "Todo" || it.cat === activeCat;
+        const q = searchTerm.trim().toLowerCase();
+        const matchSearch = !q ||
+          it.name.toLowerCase().includes(q) ||
+          it.desc.toLowerCase().includes(q) ||
+          it.code.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted); font-size:14px;">No hay artículos que coincidan con la búsqueda.</p>`;
+        return;
+      }
+
+      filtered.forEach((it) => {
+        const minPrice = Math.min(...it.variants.map((v) => v.price));
+        const hasMultiple = it.variants.length > 1;
+        const card = document.createElement("div");
+        card.className = "item-card" + (!it.available ? " paused" : "");
+        card.innerHTML = `
+          <div>
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <div class="item-art" aria-hidden="true">${ART_ICONS[it.art] || ART_ICONS.screw}</div>
+                <div class="item-title">${it.name}</div>
+              </div>
+              <div class="item-price">${hasMultiple ? "Desde " + fmt(minPrice) : fmt(minPrice)}</div>
+            </div>
+            <div class="item-meta">Cód: ${it.code} · ${it.cat}</div>
+            <div class="item-desc">${it.desc}</div>
+            ${!it.available ? `<span class="status-tag">Sin stock</span>` : ""}
+          </div>
+          <button class="add-btn" ${!it.available ? "disabled" : ""}>
+            ${it.available ? "Elegir opción / Agregar" : "No disponible"}
+          </button>
+        `;
+        const btn = card.querySelector("button");
+        if (it.available) {
+          btn.onclick = () => openOptionModal(it);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function openOptionModal(item) {
+      pendingItem = item;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalDesc").textContent = `${item.desc} (Cód. ${item.code})`;
+      document.getElementById("modalNote").value = "";
+
+      const wrap = document.getElementById("modalVariants");
+      wrap.innerHTML = "";
+      item.variants.forEach((v, idx) => {
+        const row = document.createElement("label");
+        row.className = "opt-row";
+        row.innerHTML = `
+          <span><input type="radio" name="variantRadio" value="${idx}" ${idx === 0 ? "checked" : ""} /> ${v.label}</span>
+          <strong>${fmt(v.price)}</strong>
+        `;
+        wrap.appendChild(row);
+      });
+
+      document.getElementById("optionModal").classList.add("open");
+    }
+
+    function closeOptionModal() {
+      pendingItem = null;
+      document.getElementById("optionModal").classList.remove("open");
+    }
+
+    document.getElementById("cancelModalBtn").onclick = closeOptionModal;
+
+    document.getElementById("confirmModalBtn").onclick = () => {
+      if (!pendingItem) return;
+      const checked = document.querySelector('input[name="variantRadio"]:checked');
+      const vIdx = checked ? Number(checked.value) : 0;
+      const variant = pendingItem.variants[vIdx] || pendingItem.variants[0];
+      const note = document.getElementById("modalNote").value.trim();
+
+      cart.push({
+        uid: Date.now() + Math.random(),
+        name: pendingItem.name,
+        variantLabel: variant.label,
+        unitPrice: variant.price,
+        qty: 1,
+        note
+      });
+
+      closeOptionModal();
+      renderCart();
+    };
+
+    function calcSummary(forMercadoPago = false) {
+      const subtotal = cart.reduce((acc, i) => acc + i.unitPrice * i.qty, 0);
+      const isGremio = document.getElementById("clientProfile").value === "gremio";
+      const deliveryType = document.getElementById("deliveryType").value;
+
+      const discount = isGremio ? round100(subtotal * 0.1) : 0;
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const mpSurcharge = forMercadoPago ? round100(afterDiscount * (mpSurchargePct / 100)) : 0;
+      const shipping = deliveryType === "envio"
+        ? (subtotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE)
+        : 0;
+      const total = afterDiscount + mpSurcharge + shipping;
+
+      return { subtotal, discount, mpSurcharge, shipping, total, isGremio, deliveryType };
+    }
+
+    function renderCart() {
+      refreshMpBanner();
+      const box = document.getElementById("cartItems");
+      const totalsBox = document.getElementById("totalsBox");
+
+      if (!cart.length) {
+        box.className = "cart-empty";
+        box.textContent = "Agregá artículos para armar tu lista.";
+        totalsBox.innerHTML = "";
+        return;
+      }
+
+      box.className = "";
+      box.innerHTML = "";
+
+      cart.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        const extraTxt = [item.variantLabel, item.note ? `Nota: "${item.note}"` : ""].filter(Boolean).join(" · ");
+
+        div.innerHTML = `
+          <div class="cart-item-head">
+            <span>${item.name}</span>
+            <span>${fmt(item.unitPrice * item.qty)}</span>
+          </div>
+          <div class="cart-item-extra">${extraTxt}</div>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="dec">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" data-action="inc">+</button>
+          </div>
+        `;
+
+        div.querySelector('[data-action="dec"]').onclick = () => {
+          item.qty -= 1;
+          if (item.qty <= 0) cart = cart.filter((c) => c.uid !== item.uid);
+          renderCart();
+        };
+        div.querySelector('[data-action="inc"]').onclick = () => {
+          item.qty += 1;
+          renderCart();
+        };
+
+        box.appendChild(div);
+      });
+
+      const base = calcSummary(false);
+      const mp = calcSummary(true);
+      const pctLabel = mpSurchargePct % 1 === 0 ? mpSurchargePct : mpSurchargePct.toFixed(1);
+
+      totalsBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span>${fmt(base.subtotal)}</span></div>
+        ${base.isGremio ? `<div style="display:flex; justify-content:space-between; color:var(--ok);"><span>10% OFF Gremio / Consorcio</span><span>-${fmt(base.discount)}</span></div>` : ""}
+        <div style="display:flex; justify-content:space-between;"><span>Envío</span><span>${base.deliveryType === "retiro" ? "Mostrador" : (base.shipping === 0 ? "Gratis" : fmt(base.shipping))}</span></div>
+        <div class="total-final"><span>Total WhatsApp / base</span><span>${fmt(base.total)}</span></div>
+        <div style="display:flex; justify-content:space-between; color:var(--mp-dark); font-weight:700; font-size:13.5px; margin-top:2px;">
+          <span>Total Mercado Pago (+${pctLabel}%)</span>
+          <span>${fmt(mp.total)}</span>
+        </div>
+      `;
+    }
+
+    function buildWaText() {
+      const name = document.getElementById("customerName").value.trim();
+      const base = calcSummary(false);
+      const lines = cart.map((i) => {
+        const noteTxt = i.note ? ` (${i.note})` : "";
+        return `• ${i.qty}x ${i.name} — ${i.variantLabel}${noteTxt}: ${fmt(i.unitPrice * i.qty)}`;
+      });
+
+      return [
+        `Presupuesto / Pedido — *Ferretería Idioteca*`,
+        name ? `Cliente / Obra: ${name}` : null,
+        `Perfil: ${base.isGremio ? "Gremio / Consorcio (10% OFF)" : "Particular"}`,
+        ...lines,
+        `Subtotal: ${fmt(base.subtotal)}`,
+        base.isGremio ? `Descuento gremio: -${fmt(base.discount)}` : null,
+        `Entrega: ${base.deliveryType === "retiro" ? "Retiro por mostrador" : (base.shipping === 0 ? "Envío Villa Ortúzar (Gratis)" : "Envío Villa Ortúzar (" + fmt(base.shipping) + ")")}`,
+        `Total estimado: *${fmt(base.total)}*`
+      ].filter(Boolean).join("\n");
+    }
+
+    // Simulación Mercado Pago directo
+    document.getElementById("openMpSimBtn").onclick = () => {
+      if (!cart.length) {
+        alert("Agregá al menos un artículo para simular el pago con Mercado Pago.");
+        return;
+      }
+      const mp = calcSummary(true);
+      const pctLabel = mpSurchargePct % 1 === 0 ? mpSurchargePct : mpSurchargePct.toFixed(1);
+      const countUnits = cart.reduce((acc, i) => acc + i.qty, 0);
+
+      document.getElementById("mpCheckoutStep").style.display = "block";
+      document.getElementById("mpResultStep").style.display = "none";
+
+      document.getElementById("mpSummaryBox").innerHTML = `
+        <div style="display:flex; justify-content:space-between;"><span>Artículos (${countUnits})</span><span>${fmt(mp.subtotal)}</span></div>
+        ${mp.isGremio ? `<div style="display:flex; justify-content:space-between; color:var(--ok);"><span>10% OFF Gremio / Consorcio</span><span>-${fmt(mp.discount)}</span></div>` : ""}
+        <div style="display:flex; justify-content:space-between; color:var(--mp-dark);"><span>Recargo Mercado Pago (+${pctLabel}%)</span><span>+${fmt(mp.mpSurcharge)}</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>Entrega</span><span>${mp.deliveryType === "retiro" ? "Retiro mostrador" : (mp.shipping === 0 ? "Envío gratis" : fmt(mp.shipping))}</span></div>
+        <div class="total-final" style="color:var(--mp-dark);"><span>A pagar en MP</span><span>${fmt(mp.total)}</span></div>
+      `;
+
+      document.getElementById("mpModal").classList.add("open");
+    };
+
+    document.getElementById("cancelMpBtn").onclick = () => {
+      document.getElementById("mpModal").classList.remove("open");
+    };
+
+    document.getElementById("closeMpResultBtn").onclick = () => {
+      document.getElementById("mpModal").classList.remove("open");
+    };
+
+    document.getElementById("confirmMpPayBtn").onclick = () => {
+      const mp = calcSummary(true);
+      const customer = document.getElementById("customerName").value.trim() || "Cliente mostrador web";
+      const mpWay = document.getElementById("mpWay").value;
+      const buyerRef = document.getElementById("mpBuyerEmail").value.trim();
+      const opCode = "MP-SIM-" + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById("mpReceiptBox").innerHTML = `
+        <div style="font-weight:800; font-size:14.5px; margin-bottom:4px;">Pago aprobado (simulación)</div>
+        <div><strong>Comprobante:</strong> ${opCode}</div>
+        <div><strong>Cliente / Obra:</strong> ${customer}</div>
+        <div><strong>Medio:</strong> Mercado Pago (${mpWay})</div>
+        <div><strong>Entrega:</strong> ${mp.deliveryType === "retiro" ? "Retiro por mostrador" : (mp.shipping === 0 ? "Envío Villa Ortúzar (Gratis)" : "Envío Villa Ortúzar")}</div>
+        <div style="margin-top:6px; font-size:15px; font-weight:800;">Total cobrado: ${fmt(mp.total)}</div>
+      `;
+
+      lastSimReceiptText = [
+        `Comprobante simulado Mercado Pago — *Ferretería Idioteca*`,
+        `Operación: ${opCode}`,
+        `Cliente / Obra: ${customer}`,
+        buyerRef ? `Contacto: ${buyerRef}` : null,
+        `Medio: Mercado Pago (${mpWay})`,
+        `Entrega: ${mp.deliveryType === "retiro" ? "Retiro por mostrador" : (mp.shipping === 0 ? "Envío Villa Ortúzar (Gratis)" : "Envío Villa Ortúzar")}`,
+        `Total: *${fmt(mp.total)}*`
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("mpCheckoutStep").style.display = "none";
+      document.getElementById("mpResultStep").style.display = "block";
+    };
+
+    document.getElementById("sendPaidWaBtn").onclick = () => {
+      if (!lastSimReceiptText) return;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastSimReceiptText)}`, "_blank");
+    };
+
+    document.getElementById("clientProfile").onchange = renderCart;
+    document.getElementById("deliveryType").onchange = renderCart;
+    document.getElementById("searchInput").oninput = (e) => {
+      searchTerm = e.target.value;
+      renderCatalog();
+    };
+
+    document.getElementById("mpSurchargeInput").oninput = (e) => {
+      const val = Number(e.target.value);
+      mpSurchargePct = Number.isFinite(val) && val >= 0 ? val : 0;
+      renderCart();
+    };
+
+    document.getElementById("sendWaBtn").onclick = () => {
+      if (!cart.length) {
+        alert("Agregá al menos un artículo antes de enviar.");
+        return;
+      }
+      const text = buildWaText();
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    };
+
+    document.getElementById("copyQuoteBtn").onclick = async () => {
+      if (!cart.length) {
+        alert("Agregá al menos un artículo para copiar el presupuesto.");
+        return;
+      }
+      const text = buildWaText().replace(/\*/g, "");
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Presupuesto copiado al portapapeles.");
+      } catch {
+        alert("No se pudo copiar automáticamente; podés enviarlo directo por WhatsApp.");
+      }
+    };
+
+    // Modo Mostrador
+    document.getElementById("toggleAdminBtn").onclick = () => {
+      const panel = document.getElementById("adminPanel");
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) renderAdmin();
+    };
+
+    document.getElementById("applyBulkBtn").onclick = () => {
+      const cat = document.getElementById("bulkCat").value;
+      const pct = Number(document.getElementById("bulkPct").value);
+      if (!Number.isFinite(pct) || pct === 0) return;
+
+      const factor = 1 + pct / 100;
+      let count = 0;
+      items.forEach((it) => {
+        if (cat === "Todos" || it.cat === cat) {
+          it.variants = it.variants.map((v) => ({
+            ...v,
+            price: Math.max(100, round100(v.price * factor))
+          }));
+          count += 1;
+        }
+      });
+
+      document.getElementById("bulkFeedback").textContent = `${pct > 0 ? "+" + pct : pct}% aplicado a ${count} artículos.`;
+      renderCatalog();
+      renderAdmin();
+    };
+
+    function renderAdmin() {
+      const list = document.getElementById("adminList");
+      list.innerHTML = "";
+      items.forEach((it) => {
+        const basePrice = it.variants[0].price;
+        const row = document.createElement("div");
+        row.className = "admin-row";
+        row.innerHTML = `
+          <div><strong>${it.name}</strong> <span style="color:var(--muted);">(${it.cat})</span></div>
+          <div>
+            <label>Base $: <input type="number" step="100" value="${basePrice}" /></label>
+            <button class="btn-sec">${it.available ? "Pausar" : "Activar"}</button>
+          </div>
+        `;
+        const input = row.querySelector("input");
+        input.onchange = () => {
+          const val = Number(input.value);
+          if (val > 0) {
+            const ratio = val / it.variants[0].price;
+            it.variants = it.variants.map((v, idx) => ({
+              ...v,
+              price: idx === 0 ? val : Math.max(100, round100(v.price * ratio))
+            }));
+            renderCatalog();
+          }
+        };
+        const btn = row.querySelector("button");
+        btn.onclick = () => {
+          it.available = !it.available;
+          renderCatalog();
+          renderAdmin();
+        };
+        list.appendChild(row);
+      });
+    }
+
+    renderCategories();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
